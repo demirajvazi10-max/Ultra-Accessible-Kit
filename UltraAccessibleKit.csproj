@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>UltraAccessibleKit</RootNamespace>
+    <AssemblyName>UltraAccessibleKit</AssemblyName>
+  </PropertyGroup>
+
+  <!-- NuGet package metadata -->
+  <PropertyGroup>
+    <PackageId>UltraAccessibleKit</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Demir Ajvazi</Authors>
+    <Company>Demir Ajvazi</Company>
+    <Product>Ultra Accessible Kit</Product>
+    <Description>Shared accessibility building blocks (screen-reader detection, high-contrast WPF theme, minimal MVVM base) used across the Ultra suite of accessible software. Built by a blind developer, for accessible-first WPF apps.</Description>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/demirajvazi10-max/Ultra-Accessible-Kit</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/demirajvazi10-max/Ultra-Accessible-Kit</RepositoryUrl>
+    <PackageTags>accessibility;screen-reader;wpf;jaws;nvda;narrator;high-contrast;mvvm</PackageTags>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

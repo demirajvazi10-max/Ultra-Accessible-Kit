@@ -1,0 +1,14 @@
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\bin\Debug\net8.0-windows\UltraAccessibleKit.deps.json
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\bin\Debug\net8.0-windows\UltraAccessibleKit.dll
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\bin\Debug\net8.0-windows\UltraAccessibleKit.pdb
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\Themes\Theme.Contrast.baml
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\UltraAccessibleKit_MarkupCompile.cache
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\UltraAccessibleKit.g.resources
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\UltraAccessibleKit.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\UltraAccessibleKit.AssemblyInfoInputs.cache
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\UltraAccessibleKit.AssemblyInfo.cs
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\UltraAccessibleKit.csproj.CoreCompileInputs.cache
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\UltraAccessibleKit.dll
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\refint\UltraAccessibleKit.dll
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\UltraAccessibleKit.pdb
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\ref\UltraAccessibleKit.dll
