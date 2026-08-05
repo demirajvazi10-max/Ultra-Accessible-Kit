@@ -1,0 +1,38 @@
+name: Publish to NuGet
+
+# Runs whenever a version tag is pushed, e.g. v1.0.0
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-and-publish:
+    runs-on: windows-latest   # WPF (UseWPF) requires building on Windows
+    permissions:
+      contents: read
+      id-token: write         # required for GitHub OIDC -> NuGet Trusted Publishing
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore & build
+        run: dotnet build UltraAccessibleKit.csproj -c Release
+
+      - name: Pack
+        run: dotnet pack UltraAccessibleKit.csproj -c Release -o out
+
+      # Exchanges a short-lived GitHub OIDC token for a temporary NuGet API key
+      # (valid ~1 hour). No long-lived secret is stored anywhere.
+      - name: NuGet login (Trusted Publishing)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}   # your nuget.org username (profile name), not your email
+
+      - name: Push to NuGet.org
+        run: dotnet nuget push out\*.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
