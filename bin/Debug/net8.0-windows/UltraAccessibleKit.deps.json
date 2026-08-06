@@ -6,7 +6,7 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v8.0": {
-      "UltraAccessibleKit/1.0.0": {
+      "UltraAccessibleKit/1.1.0": {
         "runtime": {
           "UltraAccessibleKit.dll": {}
         }
@@ -14,7 +14,7 @@
     }
   },
   "libraries": {
-    "UltraAccessibleKit/1.0.0": {
+    "UltraAccessibleKit/1.1.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

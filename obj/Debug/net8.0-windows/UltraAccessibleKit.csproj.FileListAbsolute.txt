@@ -2,6 +2,10 @@ C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\bin\Debug\net8.0-windows\Ultra
 C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\bin\Debug\net8.0-windows\UltraAccessibleKit.dll
 C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\bin\Debug\net8.0-windows\UltraAccessibleKit.pdb
 C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\Themes\Theme.Contrast.baml
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\Themes\Theme.Dark.baml
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\Themes\Theme.Light.baml
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\Theming\ThemeSwitcher.baml
+C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\Theming\ThemeSwitcher.g.cs
 C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\UltraAccessibleKit_MarkupCompile.cache
 C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\UltraAccessibleKit.g.resources
 C:\Users\Ajvazi\source\repos\Ultra-Accessible-Kit\obj\Debug\net8.0-windows\UltraAccessibleKit.GeneratedMSBuildEditorConfig.editorconfig

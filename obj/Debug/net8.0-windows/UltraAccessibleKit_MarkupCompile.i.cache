@@ -1,5 +1,5 @@
 ﻿UltraAccessibleKit
-1.0.0.0
+1.1.0.0
 
 library
 C#
@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 
-1-1565396113
+4-211144627
 
-626604601
+91580176955
 1981895594031
-Themes\Theme.Contrast.xaml;
+Themes\Theme.Contrast.xaml;Themes\Theme.Dark.xaml;Themes\Theme.Light.xaml;Theming\ThemeSwitcher.xaml;
 
 False
 
