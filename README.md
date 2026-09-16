@@ -18,7 +18,7 @@ Instead of every Ultra app (Video Editor, Audio Editor, Studio, Shield, Keyboard
 Add the NuGet package to your app's `.csproj`:
 
 ```xml
-<PackageReference Include="UltraAccessibleKit" Version="1.0.0" />
+<PackageReference Include="UltraAccessibleKit" Version="1.1.0" />
 ```
 
 Detect a screen reader:
@@ -88,4 +88,4 @@ Built by [Demir Ajvazi](https://github.com/demirajvazi10-max).
 
 ## License
 
-GPL-3.0 — same as the rest of the Ultra suite (Video Editor, Audio Editor, Shield).
+GPL-3.0 — same as the rest of the Ultra suite.
