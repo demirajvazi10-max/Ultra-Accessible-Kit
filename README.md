@@ -1,6 +1,6 @@
 # Ultra Accessible Kit
 
-Shared accessibility building blocks used across the [Ultra suite](https://github.com/demirajvazi10-max) of accessible software — built by a blind developer, for accessible-first WPF apps.
+Shared accessibility building blocks used across the [Ultra suite](https://github.com/demirajvazi10-max) of accessible software — for WPF apps that put the keyboard and the screen reader first.
 
 Instead of every Ultra app (Video Editor, Audio Editor, Studio, Shield, Keyboard, and whatever comes next) re-solving the same accessibility problems from scratch, this kit collects the tested, working pieces in one place, versioned and distributed as a NuGet package.
 
