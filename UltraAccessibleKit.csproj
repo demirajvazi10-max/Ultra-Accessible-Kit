@@ -7,26 +7,38 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>UltraAccessibleKit</RootNamespace>
     <AssemblyName>UltraAccessibleKit</AssemblyName>
+    <!-- Ship the XML comments, so apps get descriptions of every method in IntelliSense -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
 
   <!-- NuGet package metadata -->
   <PropertyGroup>
     <PackageId>UltraAccessibleKit</PackageId>
-    <Version>1.1.0</Version>
+    <Version>2.0.0</Version>
     <Authors>Demir Ajvazi</Authors>
     <Company>Demir Ajvazi</Company>
     <Product>Ultra Accessible Kit</Product>
-    <Description>Shared accessibility building blocks (screen-reader detection, high-contrast WPF theme, minimal MVVM base) used across the Ultra suite of accessible software. Built by a blind developer, for accessible-first WPF apps.</Description>
+    <Description>Accessibility building blocks for WPF apps that work fully from the keyboard and with screen readers, and look right for sighted users too: Light, Dark and High Contrast themes that restyle all standard controls, screen-reader detection, automatic screen-reader names, announcements, focus helpers, an accessibility audit and a minimal MVVM base. Used across the Ultra suite.</Description>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/demirajvazi10-max/Ultra-Accessible-Kit</PackageProjectUrl>
     <RepositoryUrl>https://github.com/demirajvazi10-max/Ultra-Accessible-Kit</RepositoryUrl>
-    <PackageTags>accessibility;screen-reader;wpf;jaws;nvda;narrator;high-contrast;mvvm</PackageTags>
+    <PackageTags>accessibility;a11y;screen-reader;wpf;jaws;nvda;narrator;high-contrast;dark-theme;themes;mvvm;ui-automation</PackageTags>
+    <PackageReleaseNotes>2.0.0: themes now restyle all standard controls (no more light menus, combo boxes or tabs under a dark theme), "Same as Windows" theme, ThemeManager.Remember, Announcer, FocusHelper, AccessibilityAudit, reliable automatic labeling, exact screen-reader detection.</PackageReleaseNotes>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- The preview tool has its own project; keep its files out of the library -->
+  <ItemGroup>
+    <Compile Remove="tools/**" />
+    <Page Remove="tools/**" />
+    <None Remove="tools/**" />
+    <ApplicationDefinition Remove="tools/**" />
   </ItemGroup>
 
 </Project>

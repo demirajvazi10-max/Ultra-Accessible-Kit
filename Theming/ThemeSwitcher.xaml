@@ -2,16 +2,22 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel Orientation="Horizontal">
-        <TextBlock Text="Theme:"
-                   VerticalAlignment="Center"
-                   Margin="0,0,8,0"/>
+        <!-- The label is tied to the list: a screen reader reads "Theme" with it,
+             and Alt+T moves straight to it. -->
+        <Label x:Name="ThemeLabel"
+               Content="_Theme:"
+               Target="{Binding ElementName=ThemeComboBox}"
+               VerticalAlignment="Center"
+               Padding="0"
+               Margin="0,0,8,0"/>
         <ComboBox x:Name="ThemeComboBox"
-                  MinWidth="140"
-                  AutomationProperties.Name="Theme selector"
+                  MinWidth="160"
+                  AutomationProperties.Name="Theme"
                   SelectionChanged="ThemeComboBox_SelectionChanged">
-            <ComboBoxItem Content="Light" Tag="Light"/>
-            <ComboBoxItem Content="Dark" Tag="Dark"/>
-            <ComboBoxItem Content="High Contrast" Tag="Contrast"/>
+            <ComboBoxItem x:Name="ItemSystem" Content="Same as Windows" Tag="System"/>
+            <ComboBoxItem x:Name="ItemLight" Content="Light" Tag="Light"/>
+            <ComboBoxItem x:Name="ItemDark" Content="Dark" Tag="Dark"/>
+            <ComboBoxItem x:Name="ItemContrast" Content="High contrast" Tag="Contrast"/>
         </ComboBox>
     </StackPanel>
 </UserControl>

@@ -1,0 +1,38 @@
+name: Build and preview
+
+# Builds the kit on every push and pull request, renders the standard controls
+# in all three themes, runs the accessibility checks, and keeps the pictures
+# and the report as a downloadable artifact. Publishing to NuGet stays in
+# publish-nuget.yml (version tags only).
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest   # WPF needs Windows
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build the kit
+        run: dotnet build UltraAccessibleKit.csproj -c Release
+
+      - name: Render themes and run accessibility checks
+        run: dotnet run --project tools/ThemePreview/ThemePreview.csproj -c Release -- preview
+
+      - name: Keep the preview pictures and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: theme-preview
+          path: preview/
+          if-no-files-found: warn

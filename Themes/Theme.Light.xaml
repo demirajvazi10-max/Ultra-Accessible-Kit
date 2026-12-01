@@ -1,7 +1,9 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Light theme, shared across the Ultra suite. -->
+    <!-- Light theme, shared across the Ultra suite.
+         Every key exists in all three themes, so switching at runtime never
+         leaves a DynamicResource without a value. -->
 
     <!-- Backgrounds -->
     <SolidColorBrush x:Key="MainWindowBg" Color="#F0F0F0"/>
@@ -13,6 +15,7 @@
     <!-- Text -->
     <SolidColorBrush x:Key="TextPrimary" Color="#000000"/>
     <SolidColorBrush x:Key="TextSecondary" Color="#444444"/>
+
     <!-- Text used ON TOP of colored action buttons (Apply/Cancel/Warning/Purple) -->
     <SolidColorBrush x:Key="ButtonTextBrush" Color="#FFFFFF"/>
 
@@ -25,5 +28,45 @@
 
     <!-- Structure -->
     <SolidColorBrush x:Key="ThemeBorderBrush" Color="#CCCCCC"/>
+
+    <!-- Standard controls (used by Controls.xaml): inputs, hover/pressed, selection, keyboard focus, disabled text, popups, headers, links -->
+    <SolidColorBrush x:Key="InputBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="InputBorder" Color="#7A7A7A"/>
+    <SolidColorBrush x:Key="HoverBg" Color="#E3EEFA"/>
+    <SolidColorBrush x:Key="PressedBg" Color="#CCE0F5"/>
+    <SolidColorBrush x:Key="SelectionBg" Color="#1565C0"/>
+    <SolidColorBrush x:Key="SelectionText" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="FocusBrush" Color="#1565C0"/>
+    <SolidColorBrush x:Key="DisabledText" Color="#6E6E6E"/>
+    <SolidColorBrush x:Key="PopupBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="HeaderBg" Color="#ECECEC"/>
+    <SolidColorBrush x:Key="LinkBrush" Color="#0D47A1"/>
+
+    <!-- Windows system colors. Standard WPF controls draw parts of themselves
+         (selection, menus, tooltips, grids) with these, so they must follow the
+         theme too; otherwise dark-theme text can end up on a light system color. -->
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#000000"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#000000"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlLightBrushKey}" Color="#E8E8E8"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlLightLightBrushKey}" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlDarkBrushKey}" Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlDarkDarkBrushKey}" Color="#7A7A7A"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#1565C0"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#1565C0"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuBrushKey}" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuBarBrushKey}" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuTextBrushKey}" Color="#000000"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuHighlightBrushKey}" Color="#1565C0"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InfoBrushKey}" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InfoTextBrushKey}" Color="#000000"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.GrayTextBrushKey}" Color="#6E6E6E"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HotTrackBrushKey}" Color="#0D47A1"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ActiveBorderBrushKey}" Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveBorderBrushKey}" Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowFrameBrushKey}" Color="#7A7A7A"/>
 
 </ResourceDictionary>
