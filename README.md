@@ -143,6 +143,18 @@ public class MyViewModel : ViewModelBase
 - `ThemeSwitcher` now also offers "Same as Windows".
 - In the Dark theme, `TextSecondary` is slightly lighter (#BBBBBB) and `ThemeBorderBrush` slightly brighter (#444444), for better contrast.
 
+## How it looks
+
+The standard WPF controls with the kit's themes, drawn by the preview tool on GitHub:
+
+![Light theme: menu bar, toolbar, buttons (normal, default, disabled, Apply, Cancel, toggle), text box, password box, combo boxes, check box, radio buttons, progress bar, tabs, a list with a selected item, a list view and a data grid with column headers, a group box, expanders and a link](docs/theme-light.png)
+
+![Dark theme: the same controls with light text on dark backgrounds; the selected list item, the selected tab and the toggle button use green](docs/theme-dark.png)
+
+![High contrast theme: the same controls in pure black and white with yellow selection and focus](docs/theme-contrast.png)
+
+![Dark theme context menu with Cut and Copy and their shortcuts, a checked "Show grid", a separator, a "More" submenu arrow and a disabled item](docs/theme-dark-context-menu.png)
+
 ## How it's checked
 
 Every push builds the kit on Windows and runs a preview tool (`tools/ThemePreview`) that draws all the standard controls in the three themes, checks the automatic labeling, and runs the accessibility audit on the result, including the contrast check. The pictures and the report are kept with each GitHub Actions run (artifact "theme-preview").
