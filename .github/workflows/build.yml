@@ -29,6 +29,16 @@ jobs:
       - name: Render themes and run accessibility checks
         run: dotnet run --project tools/ThemePreview/ThemePreview.csproj -c Release -- preview
 
+      - name: Print the preview pictures into the log (base64)
+        if: always()
+        shell: pwsh
+        run: |
+          Get-ChildItem preview -Filter *.png | ForEach-Object {
+            Write-Output "=====BEGIN $($_.Name)"
+            [Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName)) -split '(.{4000})' | Where-Object { $_ } | ForEach-Object { Write-Output "B64:$_" }
+            Write-Output "=====END $($_.Name)"
+          }
+
       - name: Keep the preview pictures and report
         if: always()
         uses: actions/upload-artifact@v4

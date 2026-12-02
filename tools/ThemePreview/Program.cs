@@ -116,6 +116,8 @@ public static class Program
         using (var fs = File.Create(Path.Combine(_outDir, $"theme-{theme.ToString().ToLowerInvariant()}.png")))
             encoder.Save(fs);
 
+        RenderPopups(root, theme);
+
         var issues = AccessibilityAudit.Check(root);
         Report.AppendLine($"--- {theme}: {issues.Count} audit finding(s)");
         foreach (var issue in issues) Report.AppendLine("      " + issue);
@@ -125,6 +127,61 @@ public static class Program
         Expect($"{theme}: audit finds no contrast problem in the themed controls", !issues.Any(i => i.Problem.Contains("contrast")));
 
         window.Close();
+    }
+
+    private static void RenderPopups(FrameworkElement root, AppTheme theme)
+    {
+        string t = theme.ToString().ToLowerInvariant();
+
+        // Context menu, opened for real (a context menu can only live in its own popup)
+        var host = FindAll<Button>(root).First(b => (b.Tag as string) == "menuHost");
+        var menu = host.ContextMenu!;
+        menu.PlacementTarget = host;
+        menu.IsOpen = true;
+        Flush();
+        if (menu.Items[1] is MenuItem copy) copy.Focus();   // show a highlighted item
+        Flush();
+        Save(menu, $"theme-{t}-context-menu.png");
+        var menuIssues = AccessibilityAudit.Check(menu);
+        foreach (var i in menuIssues) Report.AppendLine("      menu: " + i);
+        Expect($"{theme}: context menu has no contrast problem", !menuIssues.Any(i => i.Problem.Contains("contrast")));
+        menu.IsOpen = false;
+
+        // Combo box, dropped down
+        var combo = FindAll<ComboBox>(root).First(c => !c.IsEditable && c.Items.Count == 2);
+        combo.IsDropDownOpen = true;
+        Flush();
+        if (combo.Template.FindName("PART_Popup", combo) is System.Windows.Controls.Primitives.Popup popup && popup.Child is FrameworkElement list)
+        {
+            Save(list, $"theme-{t}-combo-open.png");
+            var comboIssues = AccessibilityAudit.Check(list);
+            foreach (var i in comboIssues) Report.AppendLine("      combo: " + i);
+            Expect($"{theme}: open combo box has no contrast problem", !comboIssues.Any(i => i.Problem.Contains("contrast")));
+        }
+        combo.IsDropDownOpen = false;
+        Flush();
+    }
+
+    private static void Save(FrameworkElement element, string file)
+    {
+        int w = Math.Max(1, (int)Math.Ceiling(element.ActualWidth));
+        int h = Math.Max(1, (int)Math.Ceiling(element.ActualHeight));
+        var bitmap = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(element);
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+        using var fs = File.Create(Path.Combine(_outDir, file));
+        encoder.Save(fs);
+    }
+
+    private static IEnumerable<T> FindAll<T>(DependencyObject root) where T : DependencyObject
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            if (child is T match) yield return match;
+            foreach (var deeper in FindAll<T>(child)) yield return deeper;
+        }
     }
 
     private static void Flush()
@@ -209,7 +266,8 @@ public static class Program
 
         // Column 3: menus, grouping
         var c3 = Column(grid, 2);
-        var context = new ContextMenu { Margin = new Thickness(0, 0, 0, 10) };
+        var menuHost = new Button { Content = "Right-click me" };
+        var context = new ContextMenu();
         context.Items.Add(new MenuItem { Header = "_Cut", InputGestureText = "Ctrl+X" });
         context.Items.Add(new MenuItem { Header = "_Copy", InputGestureText = "Ctrl+C" });
         context.Items.Add(new MenuItem { Header = "Show _grid", IsCheckable = true, IsChecked = true });
@@ -218,8 +276,9 @@ public static class Program
         more.Items.Add(new MenuItem { Header = "Nothing" });
         context.Items.Add(more);
         context.Items.Add(new MenuItem { Header = "Disabled item", IsEnabled = false });
-        c3.Children.Add(new TextBlock { Text = "Context menu (as shown when opened):", Margin = new Thickness(0, 0, 0, 4) });
-        c3.Children.Add(context);
+        menuHost.ContextMenu = context;
+        menuHost.Tag = "menuHost";
+        c3.Children.Add(Row(menuHost));
         c3.Children.Add(new GroupBox { Header = "Group box", Content = new TextBlock { Text = "Grouped settings", Margin = new Thickness(6) }, Margin = new Thickness(0, 0, 0, 10) });
         c3.Children.Add(new Expander { Header = "Expander (open)", IsExpanded = true, Content = new TextBlock { Text = "Hidden details", Margin = new Thickness(18, 2, 0, 2) }, Margin = new Thickness(0, 0, 0, 4) });
         c3.Children.Add(new Expander { Header = "Expander (closed)", Margin = new Thickness(0, 0, 0, 10) });
