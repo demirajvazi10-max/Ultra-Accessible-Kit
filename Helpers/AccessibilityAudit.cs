@@ -95,7 +95,7 @@ namespace UltraAccessibleKit
                         "has no screen-reader name. Set AutomationProperties.Name, or put a Label with Target pointing to it."));
                     break;
 
-                case ButtonBase b when !hasName && b.Content is not string && Bootstrap.TextOf(b.Content) == null && Bootstrap.TextOf(b.ToolTip) == null && !IsInsideTemplate(b):
+                case ButtonBase b when b.Focusable && !hasName && b.Content is not string && Bootstrap.TextOf(b.Content) == null && Bootstrap.TextOf(b.ToolTip) == null && !IsInsideTemplate(b):
                     issues.Add(new AuditIssue(node, Describe(node),
                         "has no text a screen reader can read (e.g. an icon only). Set AutomationProperties.Name or a ToolTip."));
                     break;
